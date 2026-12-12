@@ -82,9 +82,10 @@ test.describe('isolated authenticated journeys', () => {
       await memberPage.goto(oldInviteUrl);
       await memberPage.getByRole('link', { name: 'Create an account' }).click();
       await expect(memberPage).toHaveURL(/\/auth\/signup\?next=/);
-      await memberPage.locator('#username').fill(memberUsername);
-      await memberPage.getByLabel('Password').fill(password);
-      await memberPage.getByRole('button', { name: 'Create account' }).click();
+      const signup = memberPage.getByRole('region', { name: 'Create your BeerMe identity.' });
+      await signup.locator('#username').fill(memberUsername);
+      await signup.getByLabel('Password').fill(password);
+      await signup.getByRole('button', { name: 'Create account' }).click();
       await expect(memberPage.getByRole('heading', { name: 'Confirm your invite.' })).toBeVisible();
       await memberPage.getByRole('button', { name: 'Join group' }).click();
       await expect(
